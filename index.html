@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Outlands Computer and CAD — run by a software engineer in Austin, TX. Computer repair, custom PC builds, hardline water-cooled PCs, AI workstations, desk and furniture PC builds, data recovery, CAD services, web development, and app creation. Open 9am–9pm, 7 days a week. Call 850-567-3988." />
+    <link rel="icon" href="data:," />
+    <title>Outlands Computer and CAD — Austin, TX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f1ec;
+        --bg-deep: #ece7de;
+        --surface: #fffdf9;
+        --ink: #1c1a24;
+        --ink-soft: #4c4757;
+        --line: #d9d2c6;
+        --accent: #c2410c;
+        --accent-ink: #ffffff;
+        --wine: #7c2d4e;
+        --plum: #4c2a6e;
+        --hero-ink: #f5f1ea;
+        --hero-soft: #c9c2d4;
+        --chip-bg: rgba(20, 16, 32, 0.55);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12101a;
+          --bg-deep: #0c0a14;
+          --surface: #1b1828;
+          --ink: #f0ece4;
+          --ink-soft: #b3abc2;
+          --line: #322c47;
+          --accent: #f2762e;
+          --accent-ink: #1a0f08;
+          --wine: #d1607f;
+          --plum: #a678d8;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1rem;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .wrap {
+        max-width: 68rem;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: #14101f;
+        color: var(--hero-ink);
+        isolation: isolate;
+      }
+      .hero img.board {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: -2;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(100deg, rgba(10, 7, 20, 0.88) 0%, rgba(10, 7, 20, 0.72) 46%, rgba(10, 7, 20, 0.38) 100%);
+      }
+      .hero-inner {
+        padding: 3.25rem 0 2.75rem;
+      }
+      .hero .place {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8125rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f5a56b;
+        margin: 0 0 0.9rem;
+      }
+      .wordmark {
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: clamp(3rem, 11vw, 5.25rem);
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        margin: 0;
+        color: #ffffff;
+      }
+      .wordmark-sub {
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-weight: 600;
+        font-size: clamp(1.2rem, 4.4vw, 1.9rem);
+        letter-spacing: 0.32em;
+        margin: 0.55rem 0 0;
+        color: #f2762e;
+      }
+      .hero .lede {
+        max-width: 34rem;
+        margin: 1.4rem 0 0;
+        font-size: 1.125rem;
+        color: var(--hero-soft);
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.75rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-height: 3rem;
+        padding: 0.7rem 1.35rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn-call {
+        background: #f2762e;
+        color: #1d1005;
+      }
+      .btn-call:hover { background: #ff8a45; }
+      .btn-ghost {
+        border-color: rgba(245, 241, 234, 0.45);
+        color: var(--hero-ink);
+        background: var(--chip-bg);
+      }
+      .btn-ghost:hover { border-color: rgba(245, 241, 234, 0.85); }
+      .hero-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.75rem;
+        margin: 2rem 0 0;
+        padding: 1.1rem 0 0;
+        border-top: 1px solid rgba(245, 241, 234, 0.22);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.875rem;
+        color: var(--hero-soft);
+        list-style: none;
+      }
+      .hero-facts strong { color: #ffffff; font-weight: 500; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 3rem 0 0.5rem; }
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .section-head h2 {
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-size: clamp(1.65rem, 5vw, 2.2rem);
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: 0.01em;
+      }
+      .section-head .rule {
+        flex: 1;
+        height: 2px;
+        background: linear-gradient(90deg, var(--wine), var(--plum), transparent);
+        border-radius: 2px;
+        transform: translateY(-4px);
+      }
+
+      .services {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      @media (min-width: 40rem) {
+        .services { grid-template-columns: 1fr 1fr; }
+      }
+      @media (min-width: 62rem) {
+        .services { grid-template-columns: 1fr 1fr 1fr; }
+      }
+      .service {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.4rem 1.4rem 1.25rem;
+      }
+      .service .glyph {
+        width: 2.75rem;
+        height: 2.75rem;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--bg-deep);
+        color: var(--accent);
+        margin-bottom: 0.9rem;
+      }
+      .service .glyph svg { width: 1.5rem; height: 1.5rem; }
+      .service h3 {
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin: 0 0 0.45rem;
+      }
+      .service p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+      .service.wide { grid-column: 1 / -1; }
+      @media (min-width: 40rem) {
+        .service.wide { display: flex; gap: 1.4rem; align-items: flex-start; }
+        .service.wide .glyph { flex: none; margin-bottom: 0; }
+      }
+
+      /* ---------- Custom build carousel ---------- */
+      .builds-intro { color: var(--ink-soft); margin: -0.5rem 0 1.5rem; max-width: 38rem; }
+      .carousel { position: relative; max-width: 34rem; margin: 0 auto; }
+      .carousel-viewport {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        touch-action: pan-y;
+      }
+      .carousel-track {
+        display: flex;
+        transition: transform 0.45s ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .carousel-track { transition: none; }
+      }
+      .slide { flex: 0 0 100%; min-width: 0; margin: 0; }
+      .slide img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        max-height: 22rem;
+        object-fit: cover;
+        -webkit-user-drag: none;
+        user-select: none;
+      }
+      @media (min-width: 40rem) {
+        .slide img { aspect-ratio: 16 / 10; }
+      }
+      .slide figcaption { padding: 1rem 1.25rem 1.15rem; }
+      .slide figcaption strong {
+        display: block;
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      .slide figcaption span { color: var(--ink-soft); font-size: 0.95rem; }
+      .car-btn {
+        position: absolute;
+        top: 40%;
+        transform: translateY(-50%);
+        width: 3.25rem;
+        height: 3.25rem;
+        display: grid;
+        place-items: center;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        color: #ffffff;
+        z-index: 2;
+      }
+      .car-btn .disc {
+        width: 2.75rem;
+        height: 2.75rem;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(16, 12, 28, 0.62);
+        border: 1px solid rgba(245, 241, 234, 0.35);
+        transition: background 0.15s ease;
+      }
+      .car-btn:hover .disc, .car-btn:focus-visible .disc { background: rgba(16, 12, 28, 0.88); }
+      .car-btn svg { width: 1.3rem; height: 1.3rem; }
+      .car-btn.prev { left: 0; }
+      .car-btn.next { right: 0; }
+      .carousel-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 0.9rem;
+      }
+      .carousel-dots { display: flex; gap: 0.5rem; }
+      .carousel-dots button {
+        width: 0.65rem;
+        height: 0.65rem;
+        padding: 0;
+        border-radius: 999px;
+        border: 1px solid var(--ink-soft);
+        background: transparent;
+        cursor: pointer;
+        transition: width 0.2s ease, background 0.2s ease;
+      }
+      .carousel-dots button[aria-current="true"] {
+        width: 1.6rem;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .carousel-count {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8125rem;
+        letter-spacing: 0.06em;
+        color: var(--ink-soft);
+      }
+      .builds-note {
+        margin: 1rem 0 0;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8125rem;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
+      }
+      .photo-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      @media (min-width: 40rem) {
+        .photo-grid { grid-template-columns: 1fr 1fr 1fr; }
+      }
+      .photo-grid figure {
+        margin: 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .photo-grid img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      .photo-grid figcaption { padding: 0.85rem 1.1rem 1rem; }
+      .photo-grid figcaption strong {
+        display: block;
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-size: 0.98rem;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      .photo-grid figcaption span { color: var(--ink-soft); font-size: 0.9rem; }
+
+      /* ---------- Message form ---------- */
+      .msg-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 2rem 1.5rem;
+      }
+      @media (min-width: 40rem) {
+        .msg-card { padding: 2.5rem; }
+      }
+      .msg-card h2 {
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-size: clamp(1.65rem, 5vw, 2.2rem);
+        margin: 0 0 0.6rem;
+      }
+      .msg-card .intro { color: var(--ink-soft); margin: 0 0 1.5rem; max-width: 34rem; }
+      .msg-form {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      @media (min-width: 40rem) {
+        .msg-form { grid-template-columns: 1fr 1fr; }
+        .msg-form .full { grid-column: 1 / -1; }
+      }
+      .field label {
+        display: block;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.4rem;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        font: inherit;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0.7rem 0.85rem;
+        min-height: 3rem;
+      }
+      .field textarea { min-height: 7rem; resize: vertical; }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        outline: 3px solid var(--accent);
+        outline-offset: 1px;
+        border-color: transparent;
+      }
+      .msg-form .btn { justify-self: start; cursor: pointer; font: inherit; }
+      .msg-note { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+      .msg-confirm {
+        border: 1px solid var(--wine);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        background: var(--bg);
+      }
+      .msg-confirm .check {
+        flex: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--wine);
+        color: #ffffff;
+      }
+      .msg-confirm .check svg { width: 1.4rem; height: 1.4rem; }
+      .msg-confirm h3 {
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-size: 1.25rem;
+        margin: 0 0 0.35rem;
+      }
+      .msg-confirm p { margin: 0 0 0.75rem; color: var(--ink-soft); }
+      .msg-confirm p:last-child { margin-bottom: 0; }
+      .msg-confirm a { color: var(--accent); font-weight: 600; }
+
+      /* ---------- Contact ---------- */
+      .contact-card {
+        background: #171226;
+        color: var(--hero-ink);
+        border-radius: 20px;
+        padding: 2rem 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      @media (min-width: 40rem) {
+        .contact-card { padding: 2.5rem; }
+      }
+      .contact-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: linear-gradient(90deg, #7c2d4e, #f2762e, #4c2a6e);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+      @media (min-width: 48rem) {
+        .contact-grid { grid-template-columns: 1.2fr 1fr; gap: 2.5rem; }
+      }
+      .contact-card h2 {
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-size: clamp(1.65rem, 5vw, 2.2rem);
+        margin: 0 0 0.6rem;
+      }
+      .contact-card .intro { color: var(--hero-soft); margin: 0 0 1.5rem; max-width: 26rem; }
+      .phone-big {
+        display: inline-block;
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.7rem, 6.5vw, 2.5rem);
+        letter-spacing: 0.02em;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 0.25rem 0;
+      }
+      .phone-big:hover { color: #f5a56b; }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+      .btn-text {
+        background: transparent;
+        border-color: rgba(245, 241, 234, 0.45);
+        color: var(--hero-ink);
+      }
+      .btn-text:hover { border-color: rgba(245, 241, 234, 0.85); }
+      .facts {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 1.1rem;
+        align-content: start;
+      }
+      .facts .label {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f5a56b;
+        display: block;
+        margin-bottom: 0.2rem;
+      }
+      .facts .value { font-size: 1.05rem; font-weight: 500; }
+      .facts .note { color: var(--hero-soft); font-size: 0.9rem; }
+      .facts a { text-decoration-color: #f5a56b; text-underline-offset: 3px; }
+
+      footer {
+        padding: 2.5rem 0 2.75rem;
+        margin-top: 3rem;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+      footer .foot-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 2rem;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      footer .brand {
+        font-family: "Chakra Petch", "Archivo", sans-serif;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: 0.04em;
+      }
+      footer a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <img class="board" src="assets/circuit-hero.webp" alt="" width="2736" height="912" />
+      <div class="wrap hero-inner">
+        <p class="place">Austin, Texas · Service-area business</p>
+        <h1 class="wordmark">OUTLANDS</h1>
+        <p class="wordmark-sub">COMPUTER AND CAD</p>
+        <p class="lede">Computer repair, custom PC builds, hands-on tech support, data recovery, CAD work, web development, and app creation for Austin — from everyday fixes to hardline rigs, AI workstations, and PCs built into desks and furniture, done by a software engineer and local tech who answers his own phone.</p>
+        <div class="hero-actions">
+          <a class="btn btn-call" href="tel:+18505673988">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call 850-567-3988
+          </a>
+          <a class="btn btn-ghost" href="#message">Message us</a>
+          <a class="btn btn-ghost" href="#services">See services</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>Run by</strong> a software engineer</li>
+          <li><strong>Open 7 days</strong> · 9:00 AM – 9:00 PM</li>
+          <li><strong>Serving</strong> all of Austin, TX</li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="services" aria-labelledby="services-heading">
+        <div class="section-head">
+          <h2 id="services-heading">Services</h2>
+          <div class="rule" aria-hidden="true"></div>
+        </div>
+        <ul class="services">
+          <li class="service">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Computer Repair</h3>
+            <p>Diagnostics and repair for desktops and laptops — hardware faults, machines that won't boot, failing parts, and honest advice on whether a fix is worth it.</p>
+          </li>
+          <li class="service">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <h3>Computer Support</h3>
+            <p>Setup, troubleshooting, and everyday tech help — new machines configured, software problems sorted out, and clear answers without the jargon.</p>
+          </li>
+          <li class="service">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </div>
+            <h3>Data Recovery</h3>
+            <p>Files pulled from failing drives, dead machines, and corrupted storage. If the data matters, call before the drive gets worse.</p>
+          </li>
+          <li class="service">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+            </div>
+            <h3>Custom PC Builds</h3>
+            <p>PCs built around what you actually do — gaming, work, or both. Parts picked for your budget and goals, assembled clean, cable-managed, and tested before it goes out the door. Bring your own parts or let me spec the whole build.</p>
+          </li>
+          <li class="service">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+            </div>
+            <h3>Hardline Water-Cooled PCs</h3>
+            <p>Custom hardline liquid cooling — rigid tubing measured and bent to fit your case, with CPU and GPU blocks, radiators, and fittings planned as one clean loop. Built for quiet, cool performance that also looks the part.</p>
+          </li>
+          <li class="service">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4"/></svg>
+            </div>
+            <h3>AI Engineering Builds</h3>
+            <p>Custom PCs built for AI work — machine learning, model training, and inference. High-end GPUs with the VRAM for your models, plus the cooling, power supply headroom, RAM, and fast storage to run them hard without throttling.</p>
+          </li>
+          <li class="service">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Web Development</h3>
+            <p>Websites designed and built from scratch — business sites, portfolios, and online stores that load fast, look sharp on phones and desktops, and are easy to keep updated. Built by a software engineer, not a template service.</p>
+          </li>
+          <li class="service">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            </div>
+            <h3>App Creation</h3>
+            <p>Have an app idea? Get it designed and built — mobile and web apps made to order, from a first working version you can put in people's hands to a finished product ready to launch. Call to talk through what you're picturing.</p>
+          </li>
+          <li class="service wide">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <div>
+              <h3>CAD Services</h3>
+              <p>Computer-aided design and drafting for parts, projects, and prototypes — from turning an idea or a sketch into a clean, buildable design file. Call to talk through what you're making.</p>
+            </div>
+          </li>
+          <li class="service wide">
+            <div class="glyph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <h3>Desk &amp; Furniture PC Builds</h3>
+              <p>One-off builds where the PC disappears into the furniture itself — a full computer built into a desk, so your setup is the machine, or a PC built inside a grandfather clock for a build nobody else has. If you can picture it, call and let's talk through how to build it — mounts, airflow, and cooling all planned around the piece.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="builds" aria-labelledby="builds-heading">
+        <div class="section-head">
+          <h2 id="builds-heading">Custom builds, up close</h2>
+          <div class="rule" aria-hidden="true"></div>
+        </div>
+        <p class="builds-intro">The details that turn a fast PC into a showpiece — planned into the build from the start, not bolted on after. Photos swap on their own every few seconds — swipe or use the arrows to look through them yourself.</p>
+        <div class="carousel" id="builds-carousel" role="region" aria-roledescription="carousel" aria-label="Custom build detail photos">
+          <div class="carousel-viewport" id="carousel-viewport">
+            <div class="carousel-track" id="carousel-track">
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Hardline loops, bent to fit">
+                <img src="assets/build-hardline.jpg" alt="Photo of a real all-white custom PC with rigid frosted hardline tubing runs, a distribution plate, and illuminated ring fans" width="768" height="932" loading="lazy" draggable="false" />
+                <figcaption>
+                  <strong>Hardline loops, bent to fit</strong>
+                  <span>Rigid tubing measured and bent for your case, with CPU and GPU blocks, radiators, and a reservoir laid out as one clean loop.</span>
+                </figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5: LED screens on the CPU block and fans" aria-hidden="true">
+                <img src="assets/build-led-screen.webp" alt="Photo of a real CPU liquid cooler with a round LCD screen reading CPU TEMP 28 degrees, beside rainbow-lit RAM inside a PC case" width="1200" height="800" loading="lazy" draggable="false" />
+                <figcaption>
+                  <strong>LED screens on the CPU block &amp; fans</strong>
+                  <span>Small displays on the CPU block and fan hubs showing temps and system stats — or your own graphics and animations.</span>
+                </figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5: The PC is the desk" aria-hidden="true">
+                <img src="assets/build-desk-pc.jpg" alt="Photo of a real gaming setup where the PC is built into the desk itself, with a hardline liquid-cooling loop and purple RGB fans visible under the glass desktop" width="1600" height="1600" loading="lazy" draggable="false" />
+                <figcaption>
+                  <strong>The PC is the desk</strong>
+                  <span>A full build inside the desk itself — hardline loop, GPU, and fans under a glass top, with the monitor and keyboard up top. Furniture builds are planned around the piece, mounts and airflow included.</span>
+                </figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Hardline, front to back" aria-hidden="true">
+                <img src="assets/build-dual-loop.jpg" alt="Photo of a real custom PC interior with clear hardline tubing, a flat reservoir glowing purple, radiators, and RGB fans" width="1050" height="1400" loading="lazy" draggable="false" />
+                <figcaption>
+                  <strong>Hardline, front to back</strong>
+                  <span>Clear rigid runs, a flat reservoir, and radiators worked into one loop — every bend measured so the cooling looks as clean as it runs.</span>
+                </figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Open-frame showcase builds" aria-hidden="true">
+                <img src="assets/build-open-frame.jpg" alt="Photo of a real open-frame custom PC with tempered glass panels, rainbow RGB ring fans, a tube reservoir, and digital temperature displays on the loop" width="800" height="883" loading="lazy" draggable="false" />
+                <figcaption>
+                  <strong>Open-frame showcase builds</strong>
+                  <span>No side panel, no hiding — an open-frame chassis with RGB ring fans, a tube reservoir, and live temperature readouts built into the loop.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <button class="car-btn prev" id="car-prev" type="button" aria-label="Previous photo">
+            <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span>
+          </button>
+          <button class="car-btn next" id="car-next" type="button" aria-label="Next photo">
+            <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+          <div class="carousel-bar">
+            <div class="carousel-dots" id="carousel-dots" aria-label="Choose photo">
+              <button type="button" data-slide="0" aria-label="Photo 1: Hardline loops" aria-current="true"></button>
+              <button type="button" data-slide="1" aria-label="Photo 2: LED screens" aria-current="false"></button>
+              <button type="button" data-slide="2" aria-label="Photo 3: Desk PC" aria-current="false"></button>
+              <button type="button" data-slide="3" aria-label="Photo 4: Hardline loop close-up" aria-current="false"></button>
+              <button type="button" data-slide="4" aria-label="Photo 5: Open-frame build" aria-current="false"></button>
+            </div>
+            <span class="carousel-count" id="carousel-count" aria-hidden="true">1 / 5</span>
+          </div>
+        </div>
+        <p class="builds-note">Real photos of the hardware and finishes — every build is planned and assembled to order.</p>
+        <div class="photo-grid" aria-label="More custom build photos">
+          <figure>
+            <img src="assets/build-ai-workstation.jpg" alt="Photo of a real dual-GPU AI workstation PC with two NVIDIA workstation graphics cards stacked in a black tower case" width="600" height="520" loading="lazy" />
+            <figcaption>
+              <strong>Dual-GPU AI workstations</strong>
+              <span>Two workstation cards in one tower, with the airflow, power, and VRAM headroom to train and run models side by side.</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="assets/build-sleeved-cables.jpg" alt="Photo of a real custom PC with neatly combed custom-sleeved power cables in white, pink, black, and blue beside the RAM" width="1000" height="562" loading="lazy" />
+            <figcaption>
+              <strong>Custom sleeved cables</strong>
+              <span>Hand-sleeved power cables combed into clean, even runs, color-matched to the rest of the build.</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="assets/build-infinity-case.jpg" alt="Photo of a real gaming PC case with an infinity-mirror RGB front panel and rainbow-lit fans around a GeForce RTX graphics card" width="502" height="720" loading="lazy" />
+            <figcaption>
+              <strong>Infinity-mirror RGB</strong>
+              <span>Infinity-mirror front panels and matched RGB fans — the lighting is planned into the build, not bolted on after.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="message" aria-labelledby="message-heading">
+        <div class="msg-card">
+          <h2 id="message-heading">Send us a message</h2>
+          <p class="intro">Tell us what's going on with your machine or your project. Fill this in and hit send — it opens in your email app with the message addressed to us, and we'll be in touch shortly.</p>
+          <form class="msg-form" id="msg-form" novalidate>
+            <div class="field">
+              <label for="msg-name">Your name</label>
+              <input id="msg-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="msg-contact">Your phone or email</label>
+              <input id="msg-contact" name="contact" type="text" autocomplete="tel" required />
+            </div>
+            <div class="field full">
+              <label for="msg-service">What do you need?</label>
+              <select id="msg-service" name="service">
+                <option>Computer repair</option>
+                <option>Computer support / setup help</option>
+                <option>Data recovery</option>
+                <option>Custom PC build</option>
+                <option>Hardline water-cooled PC</option>
+                <option>AI workstation / AI engineering build</option>
+                <option>Desk or furniture PC build (desk, grandfather clock, etc.)</option>
+                <option>CAD services</option>
+                <option>Web development (new website or redesign)</option>
+                <option>App creation</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="msg-body">Your message</label>
+              <textarea id="msg-body" name="message" required placeholder="e.g. My laptop won't turn on — the screen stays black but the fan spins up."></textarea>
+            </div>
+            <button class="btn btn-call full" type="submit" style="justify-self:start">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+              Send message
+            </button>
+            <p class="msg-note full">Prefer to just text? <a href="sms:+18505673988">Text 850-567-3988 directly</a>.</p>
+          </form>
+          <div class="msg-confirm" id="msg-confirm" role="status" hidden>
+            <div class="check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <div>
+              <h3>Thanks — message sent!</h3>
+              <p>We've got it, and <strong>we'll be in touch shortly</strong>. If your email app didn't open, or it's urgent, call or text us at <a href="tel:+18505673988">850-567-3988</a> — we're open 9 AM to 9 PM, 7 days a week.</p>
+              <p><a href="#message" id="msg-again">Send another message</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading">
+        <div class="contact-card">
+          <div class="contact-grid">
+            <div>
+              <h2 id="contact-heading">Get in touch</h2>
+              <p class="intro">Call or text to describe what's going on with your machine or your project — you'll get a straight answer on what it needs.</p>
+              <a class="phone-big" href="tel:+18505673988">850-567-3988</a>
+              <div class="contact-actions">
+                <a class="btn btn-call" href="tel:+18505673988">Call now</a>
+                <a class="btn btn-text" href="sms:+18505673988">Send a text</a>
+              </div>
+            </div>
+            <ul class="facts">
+              <li>
+                <span class="label">Owner</span>
+                <span class="value">Software engineer</span><br />
+                <span class="note">You deal directly with the owner — a software engineer who builds, repairs, and supports every machine himself</span>
+              </li>
+              <li>
+                <span class="label">Hours</span>
+                <span class="value">9:00 AM – 9:00 PM</span><br />
+                <span class="note">Open 7 days a week</span>
+              </li>
+              <li>
+                <span class="label">Service area</span>
+                <span class="value">Austin, Texas</span><br />
+                <span class="note">Service-area business — based in South Austin, serving the whole city</span>
+              </li>
+              <li>
+                <span class="label">Refurbish &amp; Resell</span>
+                <span class="value">We refurbish &amp; resell</span><br />
+                <span class="note">Refurbished computers and tech, resold on <a href="https://www.ebay.com/usr/outlands_computer_cad" target="_blank" rel="noopener noreferrer">eBay as outlands_computer_cad</a>, on <a href="https://www.facebook.com/marketplace/profile/100094394287450/" target="_blank" rel="noopener noreferrer">Facebook Marketplace listings</a>, and on <a href="https://www.etsy.com/shop/OutlandsComputerCAD" target="_blank" rel="noopener noreferrer">Etsy as OutlandsComputerCAD</a></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-row">
+        <span class="brand">OUTLANDS COMPUTER AND CAD</span>
+        <span>Austin, TX · <a href="tel:+18505673988">850-567-3988</a> · Open daily 9 AM – 9 PM · We refurbish &amp; resell · <a href="https://www.ebay.com/usr/outlands_computer_cad" target="_blank" rel="noopener noreferrer">Shop on eBay</a> · <a href="https://www.facebook.com/marketplace/profile/100094394287450/" target="_blank" rel="noopener noreferrer">Facebook listings</a> · <a href="https://www.etsy.com/shop/OutlandsComputerCAD" target="_blank" rel="noopener noreferrer">Shop on Etsy</a></span>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        var form = document.getElementById('msg-form');
+        var confirmBox = document.getElementById('msg-confirm');
+        var again = document.getElementById('msg-again');
+        if (!form || !confirmBox) return;
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var name = document.getElementById('msg-name').value.trim();
+          var contact = document.getElementById('msg-contact').value.trim();
+          var service = document.getElementById('msg-service').value;
+          var message = document.getElementById('msg-body').value.trim();
+
+          var body =
+            'Hi Outlands — new message from your website.\n\n' +
+            'Name: ' + name + '\n' +
+            'Reach me at: ' + contact + '\n' +
+            'I need: ' + service + '\n\n' +
+            message;
+
+          // Deliver it as an email to slipknot199556@gmail.com via the visitor's email app.
+          var subject = 'New message from your website — ' + service;
+          window.location.href =
+            'mailto:slipknot199556@gmail.com' +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(body);
+
+          // Confirmation: let them know a reply is coming shortly.
+          form.hidden = true;
+          confirmBox.hidden = false;
+          confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        again.addEventListener('click', function (event) {
+          event.preventDefault();
+          form.reset();
+          confirmBox.hidden = true;
+          form.hidden = false;
+          document.getElementById('msg-name').focus();
+        });
+      })();
+
+      (function () {
+        var track = document.getElementById('carousel-track');
+        var viewport = document.getElementById('carousel-viewport');
+        var prevBtn = document.getElementById('car-prev');
+        var nextBtn = document.getElementById('car-next');
+        var count = document.getElementById('carousel-count');
+        var dotsWrap = document.getElementById('carousel-dots');
+        if (!track || !viewport || !prevBtn || !nextBtn) return;
+
+        var slides = track.children;
+        var dots = dotsWrap ? dotsWrap.children : [];
+        var total = slides.length;
+        var index = 0;
+
+        // Auto-advance: swap photos on a timer, paused while the visitor
+        // is hovering, focusing, swiping, or has the tab in the background.
+        var AUTO_MS = 4000;
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var autoTimer = null;
+        var autoPaused = false;
+
+        function startAuto() {
+          if (reduceMotion || autoTimer !== null) return;
+          autoTimer = setInterval(function () { goTo(index + 1, true); }, AUTO_MS);
+        }
+        function stopAuto() {
+          if (autoTimer !== null) { clearInterval(autoTimer); autoTimer = null; }
+        }
+        function restartAuto() {
+          stopAuto();
+          if (!autoPaused) startAuto();
+        }
+
+        function goTo(i, fromAuto) {
+          index = ((i % total) + total) % total;
+          track.style.transform = 'translateX(' + (-index * 100) + '%)';
+          for (var s = 0; s < total; s++) {
+            slides[s].setAttribute('aria-hidden', s === index ? 'false' : 'true');
+          }
+          for (var d = 0; d < dots.length; d++) {
+            dots[d].setAttribute('aria-current', d === index ? 'true' : 'false');
+          }
+          if (count) count.textContent = (index + 1) + ' / ' + total;
+          // A manual jump restarts the countdown so the next auto-swap
+          // is a full interval away, not right on top of the tap.
+          if (!fromAuto) restartAuto();
+        }
+
+        prevBtn.addEventListener('click', function () { goTo(index - 1); });
+        nextBtn.addEventListener('click', function () { goTo(index + 1); });
+
+        if (dotsWrap) {
+          dotsWrap.addEventListener('click', function (event) {
+            var btn = event.target.closest('button[data-slide]');
+            if (btn) goTo(parseInt(btn.getAttribute('data-slide'), 10));
+          });
+        }
+
+        // Swipe: horizontal drag or flick moves one photo; vertical scroll is untouched.
+        var startX = null;
+        viewport.addEventListener('pointerdown', function (event) {
+          startX = event.clientX;
+        });
+        viewport.addEventListener('pointerup', function (event) {
+          if (startX === null) return;
+          var dx = event.clientX - startX;
+          startX = null;
+          if (Math.abs(dx) < 40) return;
+          goTo(dx < 0 ? index + 1 : index - 1);
+        });
+        viewport.addEventListener('pointercancel', function () { startX = null; });
+
+        // Arrow keys work while any part of the carousel has focus.
+        var carousel = document.getElementById('builds-carousel');
+        if (carousel) {
+          carousel.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(index - 1); }
+            if (event.key === 'ArrowRight') { event.preventDefault(); goTo(index + 1); }
+          });
+          carousel.addEventListener('pointerenter', function (event) {
+            if (event.pointerType && event.pointerType !== 'mouse') return;
+            autoPaused = true; stopAuto();
+          });
+          carousel.addEventListener('pointerleave', function (event) {
+            if (event.pointerType && event.pointerType !== 'mouse') return;
+            autoPaused = false; startAuto();
+          });
+          carousel.addEventListener('focusin', function () { autoPaused = true; stopAuto(); });
+          carousel.addEventListener('focusout', function () {
+            if (!carousel.contains(document.activeElement)) { autoPaused = false; startAuto(); }
+          });
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) { stopAuto(); }
+          else if (!autoPaused) { startAuto(); }
+        });
+
+        goTo(0);
+        startAuto();
+      })();
+    </script>
+  </body>
+</html>
